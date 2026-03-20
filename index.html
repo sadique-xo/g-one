@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.One Energy Blast</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 
+        VIDEO ELEMENT (hidden)
+        - Captures webcam feed
+        - Used by MediaPipe for hand detection
+        - We draw it mirrored onto the canvas instead of showing it directly
+    -->
+    <video id="webcam" autoplay playsinline></video>
+
+    <!-- 
+        MAIN CANVAS
+        - Draws the mirrored webcam feed
+        - Renders energy orb at palm center
+        - Renders lightning effects
+        - Renders blast particles
+    -->
+    <canvas id="canvas"></canvas>
+
+    <!-- 
+        LOADING OVERLAY
+        - Shows while MediaPipe loads
+        - Fades out once hand tracking is ready
+    -->
+    <div id="loading">
+        <div class="loader"></div>
+        <p>Loading G.One Powers...</p>
+    </div>
+
+    <!-- 
+        STATUS INDICATOR
+        - Shows current hand state (Charging / Blast!)
+    -->
+    <div id="status"></div>
+
+    <!-- 
+        MEDIAPIPE TASKS-VISION CDN
+        - Loads the Hand Landmarker model
+        - No npm install needed
+    -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

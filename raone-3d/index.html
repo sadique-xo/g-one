@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ra.One — 3D Energy Blast</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import map: tells the browser where to find Three.js modules via CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Hidden webcam element — MediaPipe reads from this -->
+    <video id="webcam" autoplay playsinline></video>
+
+    <!-- Loading overlay -->
+    <div id="loading">
+        <div class="loader"></div>
+        <p id="loading-text">Initializing Ra.One Powers...</p>
+    </div>
+
+    <!-- Screen flash overlay for blast impact -->
+    <div id="flash"></div>
+
+    <!-- Status pill -->
+    <div id="status-left" class="status"></div>
+    <div id="status-right" class="status"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

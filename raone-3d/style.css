@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Webcam shown natively via CSS — NOT inside Three.js.
+   This keeps it immune to bloom/tone-mapping. */
+#webcam {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    transform: scaleX(-1);
+    z-index: 0;
+}
+
+/* Three.js canvas sits on top. mix-blend-mode: screen makes
+   black pixels invisible (webcam shows through) while bright
+   pixels (effects) glow additively over the video feed. */
+canvas {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    mix-blend-mode: screen;
+}
+
+/* ---- Loading overlay ---- */
+#loading {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    transition: opacity 0.6s ease;
+}
+
+#loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading p {
+    color: #4dd0e1;
+    font-size: 1.4rem;
+    margin-top: 1.5rem;
+    text-shadow: 0 0 20px #00bcd4, 0 0 40px #0097a7;
+    text-align: center;
+    max-width: 520px;
+    line-height: 1.7;
+}
+
+#loading p a { color: #4dd0e1; }
+#loading p code {
+    font-size: 0.85rem;
+    display: block;
+    margin: 8px 0;
+    padding: 8px 12px;
+    background: #111;
+    border-radius: 4px;
+}
+
+.loader {
+    width: 56px;
+    height: 56px;
+    border: 4px solid transparent;
+    border-top: 4px solid #4dd0e1;
+    border-right: 4px solid #00bcd4;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    box-shadow: 0 0 24px #00bcd4, inset 0 0 16px rgba(0, 188, 212, 0.15);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Status pills (one per hand) ---- */
+.status {
+    position: fixed;
+    top: 18px;
+    padding: 8px 24px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 2px solid #4dd0e1;
+    border-radius: 26px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 0 18px rgba(0, 188, 212, 0.4);
+    pointer-events: none;
+}
+
+#status-left  { left: 20px; }
+#status-right { right: 20px; }
+
+.status.visible { opacity: 1; }
+
+.status.charging {
+    border-color: #4dd0e1;
+    text-shadow: 0 0 10px #4dd0e1, 0 0 18px #00bcd4;
+}
+
+.status.blast {
+    border-color: #ffeb3b;
+    color: #ffeb3b;
+    text-shadow: 0 0 10px #ffeb3b, 0 0 18px #ffc107;
+    animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+    50% { transform: scale(1.12); }
+}
+
+/* ---- Screen flash on blast ---- */
+#flash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(77,208,225,0.5) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.08s ease-out;
+}
+
+#flash.active {
+    opacity: 1;
+    transition: none;
+}

@@ -1,0 +1,160 @@
+/* 
+    RESET & BASE STYLES
+    - Full viewport coverage
+    - Dark background for contrast with energy effects
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 
+    VIDEO ELEMENT
+    - Hidden from view
+    - MediaPipe reads frames from this element
+*/
+#webcam {
+    display: none;
+}
+
+/* 
+    MAIN CANVAS
+    - Covers full viewport
+    - All rendering happens here
+*/
+#canvas {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+}
+
+/* 
+    LOADING OVERLAY
+    - Centered flex container
+    - Semi-transparent dark background
+    - Fades out when ready
+*/
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+#loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading p {
+    color: #4dd0e1;
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    text-shadow: 0 0 20px #00bcd4, 0 0 40px #0097a7;
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+#loading p a {
+    color: #4dd0e1;
+    text-decoration: underline;
+}
+
+#loading p a:hover {
+    color: #80deea;
+}
+
+/* 
+    LOADING SPINNER
+    - Rotating ring with blue glow
+    - Matches energy theme
+*/
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 4px solid transparent;
+    border-top: 4px solid #4dd0e1;
+    border-right: 4px solid #00bcd4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 
+        0 0 20px #00bcd4,
+        0 0 40px #0097a7,
+        inset 0 0 20px rgba(0, 188, 212, 0.2);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 
+    STATUS INDICATOR
+    - Fixed at top center
+    - Shows hand state feedback
+    - Glowing text effect
+*/
+#status {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #4dd0e1;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 
+        0 0 20px rgba(0, 188, 212, 0.5),
+        inset 0 0 10px rgba(0, 188, 212, 0.2);
+}
+
+#status.visible {
+    opacity: 1;
+}
+
+#status.charging {
+    border-color: #4dd0e1;
+    text-shadow: 0 0 10px #4dd0e1, 0 0 20px #00bcd4;
+}
+
+#status.blast {
+    border-color: #ffeb3b;
+    color: #ffeb3b;
+    text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffc107;
+    animation: pulse 0.2s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+    }
+}
